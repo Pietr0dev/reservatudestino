@@ -1,0 +1,946 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover">
+    <meta name="theme-color" content="#080441">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <title>ReservaTuDestino - Encontrá tu estadía ideal en Uruguay</title>
+    
+    <!-- SEO Meta Tags -->
+    <meta name="description" content="Reservá tu estadía ideal en los mejores destinos de Uruguay. Hoteles en Piriápolis, La Floresta, Colonia, Montevideo y más. Las mejores ofertas y promociones.">
+    <meta name="keywords" content="hoteles uruguay, alojamiento piriapolis, hotel colonia, estadía montevideo, reservas online, turismo uruguay, pass day">
+    <meta name="author" content="ReservaTuDestino">
+    <meta name="robots" content="index, follow">
+    
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://reservatudestino.com/">
+    <meta property="og:title" content="ReservaTuDestino - Encontrá tu estadía ideal">
+    <meta property="og:description" content="Los mejores hoteles y alojamientos en Uruguay. Reservá online con las mejores ofertas.">
+    <meta property="og:image" content="https://reservatudestino.com/images/og-image.jpg">
+    
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="https://reservatudestino.com/">
+    <meta property="twitter:title" content="ReservaTuDestino - Encontrá tu estadía ideal">
+    <meta property="twitter:description" content="Los mejores hoteles y alojamientos en Uruguay. Reservá online con las mejores ofertas.">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="favicon.png">
+    <link rel="apple-touch-icon" href="favicon.png">
+    
+    <!-- Preconnect para mejorar rendimiento -->
+    <link rel="preconnect" href="https://images.unsplash.com">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com">
+    
+    <!-- Estilos -->
+    <link rel="stylesheet" href="style.css?v=2.0">
+    <!-- Estilos críticos inline para evitar FOUC -->
+    <style>
+        .ficha-hotel-modal, .detalle-hotel-modal, .wizard-modal {
+            display: none !important;
+        }
+        .ficha-hotel-modal[style*="flex"], 
+        .detalle-hotel-modal[style*="flex"], 
+        .wizard-modal[style*="flex"] {
+            display: flex !important;
+        }
+    </style>
+    <!-- Flatpickr - Calendario (CDN confiable con integridad) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/flatpickr/4.6.13/flatpickr.min.css" integrity="sha512-MQXduO8IQnJVq1qmySpN87QQkiR1bZHtorbJBD0tzy7/0U9+YIC93QWHeGTEoojMVHWWNkoCp8V6OzVSYrX0oQ==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+<body>
+
+    <!-- Navbar de contacto -->
+    <nav class="top-navbar">
+        <div class="navbar-content">
+            <div class="navbar-left">
+                <span class="navbar-label">Ventas:</span>
+                <a href="https://wa.me/5491151238287" target="_blank" class="navbar-btn whatsapp-btn">
+                    <svg class="icon-whatsapp" viewBox="0 0 24 24" fill="currentColor" width="16" height="16">
+                        <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+                    </svg>
+                    5491151238287
+                </a>
+                <span class="navbar-separator"></span>
+                <a href="https://wa.me/5408008008888" target="_blank" class="navbar-btn phone-btn">
+                    <svg class="icon-phone" viewBox="0 0 24 24" fill="currentColor" width="16" height="16">
+                        <path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/>
+                    </svg>
+                    0800-800-8888
+                </a>
+                <span class="navbar-separator"></span>
+                <button class="profile-btn" aria-label="Mi perfil">
+                    <svg class="icon-profile" viewBox="0 0 24 24" fill="currentColor" width="24" height="24">
+                        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 3c1.66 0 3 1.34 3 3s-1.34 3-3 3-3-1.34-3-3 1.34-3 3-3zm0 14.2c-2.5 0-4.71-1.28-6-3.22.03-1.99 4-3.08 6-3.08 1.99 0 5.97 1.09 6 3.08-1.29 1.94-3.5 3.22-6 3.22z"/>
+                    </svg>
+                </button>
+                <span class="navbar-separator"></span>
+                <span class="navbar-hours">Lunes a Sábados de 8 a 22 Hs | Domingos de 9 a 18 Hs</span>
+            </div>
+        </div>
+    </nav>
+
+    <header class="hero">
+        <!-- Contenedor del video (con overflow hidden) -->
+        <div class="hero-video-container">
+            <video class="hero-video" autoplay muted loop playsinline>
+                <source src="images/hero-video.mp4" type="video/mp4">
+                <source src="images/hero-video.webm" type="video/webm">
+            </video>
+            <div class="hero-overlay"></div>
+        </div>
+        
+        <h1 class="hero-title">Encontrá tu estadía ideal</h1>
+        <p class="hero-subtitle">Los mejores destinos te están esperando</p>
+        
+        <div class="booking-bar-modern">
+            
+            <div class="search-item destiny-container">
+                <div class="text-group">
+                    <span class="item-label">¿A dónde querés ir?</span>
+                    <div class="custom-select" id="custom-destiny">
+                        <button type="button" class="custom-select__trigger" aria-haspopup="listbox" aria-expanded="false">
+                            <span class="custom-select__value">Cualquier destino</span>
+                            <span class="custom-select__caret">▾</span>
+                        </button>
+                        <ul class="custom-select__options" role="listbox" tabindex="-1">
+                            <li class="custom-select__option" role="option" data-value="Destino" tabindex="0">Destino</li>
+                            <li class="custom-select__option" role="option" data-value="Piriapolis" tabindex="-1">Piriapolis</li>
+                            <li class="custom-select__option" role="option" data-value="La Floresta" tabindex="-1">La Floresta</li>
+                            <li class="custom-select__option" role="option" data-value="Cuchilla alta" tabindex="-1">Cuchilla alta</li>
+                            <li class="custom-select__option" role="option" data-value="Atlantida" tabindex="-1">Atlantida</li>
+                            <li class="custom-select__option" role="option" data-value="Colonia" tabindex="-1">Colonia</li>
+                            <li class="custom-select__option" role="option" data-value="Montevideo" tabindex="-1">Montevideo</li>
+                        </ul>
+                        <input type="hidden" id="main-destiny" name="main-destiny" value="Destino">
+                    </div>
+
+                </div>
+            </div>
+
+            <div class="search-item date-container">
+                <div class="text-group-row">
+                    <div class="text-group date-picker-wrapper" data-input="checkin">
+                        <span class="item-label">Fecha de entrada</span>
+                        <input type="text" id="checkin" class="item-input-date" placeholder="Seleccionar fecha">
+                    </div>
+                    <span class="inner-divider">|</span>
+                    <div class="text-group date-picker-wrapper" data-input="checkout">
+                        <span class="item-label">Fecha de salida</span>
+                        <input type="text" id="checkout" class="item-input-date" placeholder="Seleccionar fecha">
+                    </div>
+                </div>
+            </div>
+
+            <div class="search-item guests-container">
+                <div class="text-group">
+                    <span class="item-label">Pasajeros</span>
+
+                    <div class="custom-select" id="custom-guests">
+                        <button type="button" class="custom-select__trigger" aria-haspopup="listbox" aria-expanded="false">
+                            <span class="custom-select__value">2 pasajeros</span>
+                            <span class="custom-select__caret">▾</span>
+                        </button>
+                        <ul class="custom-select__options" role="listbox" tabindex="-1">
+                            <li class="custom-select__option" role="option" data-value="1" tabindex="0">1 persona</li>
+                            <li class="custom-select__option" role="option" data-value="2" tabindex="-1">2 personas</li>
+                            <li class="custom-select__option" role="option" data-value="3" tabindex="-1">3 personas</li>
+                            <li class="custom-select__option" role="option" data-value="4" tabindex="-1">4 personas</li>
+                            <li class="custom-select__option" role="option" data-value="5" tabindex="-1">5 personas</li>
+                            <li class="custom-select__option" role="option" data-value="6" tabindex="-1">6 personas</li>
+                        </ul>
+                        <input type="hidden" id="main-guests" name="main-guests" value="2">
+                    </div>
+
+                </div>
+            </div>
+
+            <button class="btn-search-red" onclick="buscarHoteles()" aria-label="Buscar">
+                <svg viewBox="0 0 24 24" fill="currentColor" width="22" height="22"><path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
+            </button>
+        </div>
+    </header>
+
+    <!-- Modal Ficha de Hotel (Búsqueda) -->
+    <div id="fichaHotelModal" class="ficha-hotel-modal" style="display: none;" onclick="cerrarFichaHotelBackdrop(event)">
+        <div class="ficha-hotel-content" onclick="event.stopPropagation()">
+            <button class="ficha-hotel-close" onclick="cerrarFichaHotel()" aria-label="Cerrar">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M18 6L6 18M6 6l12 12"/>
+                </svg>
+            </button>
+            
+            <div class="ficha-hotel-header">
+                <h2 id="fichaDestino">Hoteles disponibles</h2>
+                <p class="ficha-subtitle">Seleccioná tu estadía ideal</p>
+            </div>
+            
+            <div class="ficha-hotel-grid" id="fichaHotelGrid">
+                <!-- Las fichas se generan dinámicamente -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Detalle Hotel Individual -->
+    <div id="detalleHotelModal" class="detalle-hotel-modal" style="display: none;" onclick="cerrarDetalleHotelBackdrop(event)">
+        <div class="detalle-hotel-content" onclick="event.stopPropagation()">
+            <button class="detalle-hotel-close" onclick="cerrarDetalleHotel()" aria-label="Cerrar">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M18 6L6 18M6 6l12 12"/>
+                </svg>
+            </button>
+            
+            <div class="detalle-hotel-layout">
+                <!-- Columna izquierda: Galería e Info -->
+                <div class="detalle-hotel-main">
+                    <!-- Galería de fotos -->
+                    <div class="detalle-galeria">
+                        <div class="detalle-galeria-principal">
+                            <img id="detalleImgPrincipal" src="" alt="Hotel">
+                            <span class="detalle-descuento" id="detalleDescuento">-15%</span>
+                        </div>
+                        <div class="detalle-galeria-thumbs" id="detalleGaleria">
+                            <!-- Thumbnails generados dinámicamente -->
+                        </div>
+                    </div>
+                    
+                    <!-- Información del hotel -->
+                    <div class="detalle-info">
+                        <div class="detalle-header">
+                            <div>
+                                <h1 id="detalleNombre">Nombre del Hotel</h1>
+                                <p class="detalle-ubicacion" id="detalleUbicacion">
+                                    <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+                                    <span>Ubicación</span>
+                                </p>
+                            </div>
+                            <div class="detalle-rating">
+                                <span class="detalle-rating-badge" id="detalleRating">8.5</span>
+                                <span class="detalle-rating-stars" id="detalleEstrellas">★★★★★</span>
+                            </div>
+                        </div>
+                        
+                        <p class="detalle-descripcion" id="detalleDescripcion">
+                            Descripción del hotel...
+                        </p>
+                        
+                        <!-- Servicios -->
+                        <div class="detalle-servicios">
+                            <h3>Servicios incluidos</h3>
+                            <div class="detalle-servicios-grid" id="detalleServicios">
+                                <!-- Servicios generados dinámicamente -->
+                            </div>
+                        </div>
+                        
+                        <!-- Precio destacado mobile -->
+                        <div class="detalle-precio-mobile">
+                            <div class="detalle-precio-info">
+                                <span class="detalle-precio-label" id="detallePrecioLabelMobile">3 noches, 2 personas</span>
+                                <div class="detalle-precio-row">
+                                    <span class="detalle-precio-old" id="detallePrecioOldMobile">$170</span>
+                                    <span class="detalle-precio-final" id="detallePrecioFinalMobile">$150</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Columna derecha: Formulario de contacto -->
+                <div class="detalle-hotel-sidebar">
+                    <div class="detalle-sidebar-sticky">
+                        <div class="detalle-precio-box">
+                            <span class="detalle-precio-desde">Desde</span>
+                            <div class="detalle-precio-row">
+                                <span class="detalle-precio-old" id="detallePrecioOld">$170</span>
+                                <span class="detalle-precio-final" id="detallePrecioFinal">$150</span>
+                            </div>
+                            <span class="detalle-precio-label" id="detallePrecioLabel">3 noches, 2 personas</span>
+                        </div>
+                        
+                        <form class="detalle-form" id="detalleForm" onsubmit="enviarConsultaHotel(event)">
+                            <h3>Solicitá información</h3>
+                            <p class="detalle-form-subtitle">Completá tus datos y te contactamos</p>
+                            
+                            <div class="detalle-form-group">
+                                <input type="text" id="detalleNombreInput" placeholder=" " required>
+                                <label for="detalleNombreInput">Nombre completo</label>
+                            </div>
+                            
+                            <div class="detalle-form-group">
+                                <input type="email" id="detalleEmailInput" placeholder=" " required>
+                                <label for="detalleEmailInput">Email</label>
+                            </div>
+                            
+                            <div class="detalle-form-group">
+                                <input type="tel" id="detalleTelefonoInput" placeholder=" " required>
+                                <label for="detalleTelefonoInput">Teléfono</label>
+                            </div>
+                            
+                            <div class="detalle-form-dates">
+                                <div class="detalle-form-group half">
+                                    <input type="text" id="detalleCheckinInput" placeholder=" " class="date-input">
+                                    <label for="detalleCheckinInput">Check-in</label>
+                                </div>
+                                <div class="detalle-form-group half">
+                                    <input type="text" id="detalleCheckoutInput" placeholder=" " class="date-input">
+                                    <label for="detalleCheckoutInput">Check-out</label>
+                                </div>
+                            </div>
+                            
+                            <div class="detalle-form-group">
+                                <select id="detallePasajerosInput" required>
+                                    <option value="1">1 persona</option>
+                                    <option value="2" selected>2 personas</option>
+                                    <option value="3">3 personas</option>
+                                    <option value="4">4 personas</option>
+                                    <option value="5">5 personas</option>
+                                    <option value="6">6+ personas</option>
+                                </select>
+                                <label for="detallePasajerosInput" class="select-label">Pasajeros</label>
+                            </div>
+                            
+                            <div class="detalle-form-group">
+                                <textarea id="detalleMensajeInput" placeholder=" " rows="3"></textarea>
+                                <label for="detalleMensajeInput">Mensaje (opcional)</label>
+                            </div>
+                            
+                            <button type="submit" class="detalle-btn-submit">
+                                <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+                                Enviar por WhatsApp
+                            </button>
+                            
+                            <p class="detalle-form-note">
+                                Te responderemos a la brevedad con disponibilidad y precios actualizados
+                            </p>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Banner Pass Day -->
+    <section class="passday-banner">
+        <img src="images/Gemini_Generated_Image_35jwm935jwm935jw (1).png" alt="Pass Day - Tu día perfecto de relax y diversión en el paraíso" loading="lazy">
+    </section>
+
+    <main class="container">
+        <div class="grid-hoteles">
+            <div class="card">
+                <div class="card-img">
+                    <img src="https://images.unsplash.com/photo-1571003123894-1f0594d2b5d9?auto=format&fit=crop&w=500&q=80" alt="Hotel Colonia" loading="lazy">
+                </div>
+                <div class="card-body">
+                    <span class="card-category">ALOJAMIENTO</span>
+                    <h3 class="card-title">Hotel Colonial del Puerto</h3>
+                    <span class="card-distance">A 2,5 km del centro</span>
+                    <p class="card-location">Estadía en Colonia del Sacramento</p>
+                    
+                    <div class="card-rating-row">
+                        <span class="rating-badge">7.8</span>
+                        <span class="rating-stars">★★★★</span>
+                        <div class="card-amenities">
+                            <span title="Aire acondicionado">❄️</span>
+                            <span title="Restaurante">🍽️</span>
+                            <span title="WiFi">📶</span>
+                        </div>
+                    </div>
+                    
+                    <div class="card-price-section">
+                        <div class="card-price-info">
+                            <span class="card-nights">3 noches, 2 personas desde</span>
+                            <span class="card-old-price">$170</span>
+                            <span class="card-final-price">$150</span>
+                            <span class="card-tax-note">No vas a pagar impuestos extras</span>
+                        </div>
+                        <span class="card-discount">-12%</span>
+                    </div>
+                    
+                    <span class="card-ref-date">Fecha de referencia: 23 abr 2026</span>
+                    
+                    <button class="btn-reservar" onclick="abrirFichaDesdeCard('Hotel Colonial del Puerto')">Elegir Estadía</button>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-img">
+                    <img src="https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=500&q=80" alt="Hotel Piriapolis" loading="lazy">
+                </div>
+                <div class="card-body">
+                    <span class="card-category">ALOJAMIENTO</span>
+                    <h3 class="card-title">Argentino Hotel de Piriápolis</h3>
+                    <span class="card-distance">A 0,8 km del centro</span>
+                    <p class="card-location">Estadía en Piriápolis</p>
+                    
+                    <div class="card-rating-row">
+                        <span class="rating-badge">8.5</span>
+                        <span class="rating-stars">★★★★★</span>
+                        <div class="card-amenities">
+                            <span title="Aire acondicionado">❄️</span>
+                            <span title="Piscina">🏊</span>
+                            <span title="WiFi">📶</span>
+                        </div>
+                    </div>
+                    
+                    <div class="card-price-section">
+                        <div class="card-price-info">
+                            <span class="card-nights">4 noches, 2 personas desde</span>
+                            <span class="card-old-price">$130</span>
+                            <span class="card-final-price">$110</span>
+                            <span class="card-tax-note">No vas a pagar impuestos extras</span>
+                        </div>
+                        <span class="card-discount">-15%</span>
+                    </div>
+                    
+                    <span class="card-ref-date">Fecha de referencia: 20 mar 2026</span>
+                    
+                    <button class="btn-reservar" onclick="abrirFichaDesdeCard('Argentino Hotel de Piriápolis')">Elegir Estadía</button>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-img">
+                    <img src="https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?auto=format&fit=crop&w=500&q=80" alt="Hotel La Floresta" loading="lazy">
+                </div>
+                <div class="card-body">
+                    <span class="card-category">ALOJAMIENTO</span>
+                    <h3 class="card-title">Posada del Bosque</h3>
+                    <span class="card-distance">A 1,2 km del centro</span>
+                    <p class="card-location">Estadía en La Floresta</p>
+                    
+                    <div class="card-rating-row">
+                        <span class="rating-badge">7.3</span>
+                        <span class="rating-stars">★★★☆</span>
+                        <div class="card-amenities">
+                            <span title="Desayuno">🍳</span>
+                            <span title="Estacionamiento">🚗</span>
+                            <span title="WiFi">📶</span>
+                        </div>
+                    </div>
+                    
+                    <div class="card-price-section">
+                        <div class="card-price-info">
+                            <span class="card-nights">2 noches, 2 personas desde</span>
+                            <span class="card-old-price">$115</span>
+                            <span class="card-final-price">$95</span>
+                            <span class="card-tax-note">No vas a pagar impuestos extras</span>
+                        </div>
+                        <span class="card-discount">-17%</span>
+                    </div>
+                    
+                    <span class="card-ref-date">Fecha de referencia: 10 abr 2026</span>
+                    
+                    <button class="btn-reservar" onclick="abrirFichaDesdeCard('Posada del Bosque')">Elegir Estadía</button>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <div id="modalReserva" class="wizard-modal" style="display: none;" onclick="cerrarFormularioBackdrop(event)">
+        <div class="wizard-modal__content" onclick="event.stopPropagation()">
+            <!-- Botón cerrar -->
+            <button class="wizard-modal__close" onclick="cerrarFormulario()" aria-label="Cerrar">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M18 6L6 18M6 6l12 12"/>
+                </svg>
+            </button>
+            
+            <!-- Indicador de pasos -->
+            <div class="wizard-steps">
+                <div class="wizard-step active" data-step="1">
+                    <div class="step-circle">1</div>
+                    <span class="step-label">Reserva</span>
+                </div>
+                <div class="step-line"></div>
+                <div class="wizard-step" data-step="2">
+                    <div class="step-circle">2</div>
+                    <span class="step-label">Contacto</span>
+                </div>
+                <div class="step-line"></div>
+                <div class="wizard-step" data-step="3">
+                    <div class="step-circle">3</div>
+                    <span class="step-label">Confirmar</span>
+                </div>
+            </div>
+            
+            <!-- Paso 1: Confirmar Reserva -->
+            <div class="wizard-panel active" data-panel="1">
+                <div class="wizard-panel__header">
+                    <h2 id="hotelSeleccionado">Hotel</h2>
+                    <p class="wizard-panel__desc">Confirmá los datos de tu estadía</p>
+                </div>
+                
+                <div class="reservation-details">
+                    <div class="detail-card">
+                        <div class="detail-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+                                <line x1="16" y1="2" x2="16" y2="6"/>
+                                <line x1="8" y1="2" x2="8" y2="6"/>
+                                <line x1="3" y1="10" x2="21" y2="10"/>
+                            </svg>
+                        </div>
+                        <div class="detail-info">
+                            <span class="detail-label">Check-in</span>
+                            <span class="detail-value" id="wizardCheckin">Seleccionar</span>
+                        </div>
+                    </div>
+                    
+                    <div class="detail-card">
+                        <div class="detail-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+                                <line x1="16" y1="2" x2="16" y2="6"/>
+                                <line x1="8" y1="2" x2="8" y2="6"/>
+                                <line x1="3" y1="10" x2="21" y2="10"/>
+                            </svg>
+                        </div>
+                        <div class="detail-info">
+                            <span class="detail-label">Check-out</span>
+                            <span class="detail-value" id="wizardCheckout">Seleccionar</span>
+                        </div>
+                    </div>
+                    
+                    <div class="detail-card">
+                        <div class="detail-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/>
+                                <circle cx="9" cy="7" r="4"/>
+                                <path d="M23 21v-2a4 4 0 00-3-3.87"/>
+                                <path d="M16 3.13a4 4 0 010 7.75"/>
+                            </svg>
+                        </div>
+                        <div class="detail-info">
+                            <span class="detail-label">Pasajeros</span>
+                            <span class="detail-value" id="wizardPasajeros">2 personas</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="wizard-actions">
+                    <button type="button" class="btn-wizard-secondary" onclick="cerrarFormulario()">Cancelar</button>
+                    <button type="button" class="btn-wizard-primary" onclick="wizardNext()">
+                        Continuar
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M5 12h14M12 5l7 7-7 7"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Paso 2: Datos de Contacto -->
+            <div class="wizard-panel" data-panel="2">
+                <div class="wizard-panel__header">
+                    <h2>Datos de Contacto</h2>
+                    <p class="wizard-panel__desc">¿Cómo te contactamos?</p>
+                </div>
+                
+                <form class="wizard-form" id="contactForm">
+                    <div class="form-row">
+                        <div class="input-float">
+                            <input type="text" id="nombre" placeholder=" " required>
+                            <label for="nombre">Nombre</label>
+                            <svg class="input-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/>
+                                <circle cx="12" cy="7" r="4"/>
+                            </svg>
+                        </div>
+                        <div class="input-float">
+                            <input type="text" id="apellido" placeholder=" " required>
+                            <label for="apellido">Apellido</label>
+                            <svg class="input-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/>
+                                <circle cx="12" cy="7" r="4"/>
+                            </svg>
+                        </div>
+                    </div>
+                    
+                    <div class="input-float">
+                        <input type="email" id="email" placeholder=" " required>
+                        <label for="email">Correo electrónico</label>
+                        <svg class="input-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+                            <polyline points="22,6 12,13 2,6"/>
+                        </svg>
+                    </div>
+                    
+                    <div class="input-float">
+                        <input type="tel" id="telefono" placeholder=" " required>
+                        <label for="telefono">WhatsApp (Ej: 54911...)</label>
+                        <svg class="input-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"/>
+                        </svg>
+                    </div>
+                </form>
+                
+                <div class="wizard-actions">
+                    <button type="button" class="btn-wizard-secondary" onclick="wizardPrev()">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M19 12H5M12 19l-7-7 7-7"/>
+                        </svg>
+                        Atrás
+                    </button>
+                    <button type="button" class="btn-wizard-primary" onclick="wizardNext()">
+                        Continuar
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M5 12h14M12 5l7 7-7 7"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Paso 3: Resumen y Confirmación -->
+            <div class="wizard-panel" data-panel="3">
+                <div class="wizard-panel__header">
+                    <div class="success-icon">
+                        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M22 11.08V12a10 10 0 11-5.93-9.14"/>
+                            <polyline points="22 4 12 14.01 9 11.01"/>
+                        </svg>
+                    </div>
+                    <h2>¡Todo listo!</h2>
+                    <p class="wizard-panel__desc">Revisá el resumen de tu reserva</p>
+                </div>
+                
+                <div class="summary-final">
+                    <div class="summary-row">
+                        <span class="summary-label">Hotel</span>
+                        <span class="summary-value" id="summaryHotel">-</span>
+                    </div>
+                    <div class="summary-row">
+                        <span class="summary-label">Fechas</span>
+                        <span class="summary-value" id="summaryFechas">-</span>
+                    </div>
+                    <div class="summary-row">
+                        <span class="summary-label">Pasajeros</span>
+                        <span class="summary-value" id="summaryPasajeros">-</span>
+                    </div>
+                    <div class="summary-divider"></div>
+                    <div class="summary-row">
+                        <span class="summary-label">Nombre</span>
+                        <span class="summary-value" id="summaryNombre">-</span>
+                    </div>
+                    <div class="summary-row">
+                        <span class="summary-label">Email</span>
+                        <span class="summary-value" id="summaryEmail">-</span>
+                    </div>
+                    <div class="summary-row">
+                        <span class="summary-label">WhatsApp</span>
+                        <span class="summary-value" id="summaryTelefono">-</span>
+                    </div>
+                </div>
+                
+                <div class="wizard-actions">
+                    <button type="button" class="btn-wizard-secondary" onclick="wizardPrev()">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M19 12H5M12 19l-7-7 7-7"/>
+                        </svg>
+                        Editar
+                    </button>
+                    <button type="button" class="btn-whatsapp-final" onclick="enviarAWa()">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+                        </svg>
+                        Confirmar por WhatsApp
+                    </button>
+                </div>
+                
+                <div class="wizard-footer">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+                        <path d="M7 11V7a5 5 0 0110 0v4"/>
+                    </svg>
+                    <span>Reserva segura • Datos protegidos</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Sección de Promociones -->
+    <section class="promos-section">
+        <div class="promos-container">
+            <!-- Banner fijo izquierda -->
+            <div class="promo-banner-fixed">
+                <div class="promo-image">
+                    <img src="https://images.unsplash.com/photo-1527631746610-bca00a040d60?auto=format&fit=crop&w=400&q=80" alt="Viajera feliz">
+                </div>
+                <div class="promo-text">
+                    <h2>Promos de<br>la semana</h2>
+                    <p>El viaje que te merecés,<br>al mejor precio</p>
+                </div>
+            </div>
+            
+            <!-- Carrusel derecha -->
+            <div class="promo-carousel">
+                <div class="carousel-wrapper">
+                    <div class="carousel-slides">
+                        <!-- Slide 1 -->
+                        <div class="carousel-slide">
+                            <div class="slide-content">
+                                <span class="slide-tag">Tarifas flash</span>
+                                <h3>Tu estadía,<br>al mejor precio</h3>
+                                <p>Uruguay, Argentina, Brasil<br>y más destinos</p>
+                                <span class="slide-dates">Válidos del 03 al 06 de Febrero</span>
+                            </div>
+                            <div class="slide-image">
+                                <img src="https://images.unsplash.com/photo-1589197331516-4d84b72ebde3?auto=format&fit=crop&w=300&q=80" alt="Polinesia bungalows">
+                            </div>
+                        </div>
+                        <!-- Slide 2 -->
+                        <div class="carousel-slide">
+                            <div class="slide-content">
+                                <span class="slide-tag">Escapadas</span>
+                                <h3>Fin de semana<br>en la costa</h3>
+                                <p>Piriápolis, La Floresta<br>y Atlántida</p>
+                                <span class="slide-dates">Hasta 30% OFF</span>
+                            </div>
+                            <div class="slide-image">
+                                <img src="https://images.unsplash.com/photo-1510414842594-a61c69b5ae57?auto=format&fit=crop&w=300&q=80" alt="Playa tropical">
+                            </div>
+                        </div>
+                        <!-- Slide 3 -->
+                        <div class="carousel-slide">
+                            <div class="slide-content">
+                                <span class="slide-tag">Hot Sale</span>
+                                <h3>Reservá ahora,<br>viajá después</h3>
+                                <p>Todas las estadías<br>con cancelación flexible</p>
+                                <span class="slide-dates">Oferta por tiempo limitado</span>
+                            </div>
+                            <div class="slide-image">
+                                <img src="https://images.unsplash.com/photo-1573843981267-be1999ff37cd?auto=format&fit=crop&w=300&q=80" alt="Maldivas">
+                            </div>
+                        </div>
+                        <!-- Slide 4 -->
+                        <div class="carousel-slide">
+                            <div class="slide-content">
+                                <span class="slide-tag">Verano 2026</span>
+                                <h3>Playas<br>imperdibles</h3>
+                                <p>Los mejores hoteles<br>frente al mar</p>
+                                <span class="slide-dates">Desde $45 USD/noche</span>
+                            </div>
+                            <div class="slide-image">
+                                <img src="https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=300&q=80" alt="Resort playa">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <button type="button" class="carousel-arrow prev" aria-label="Anterior">‹</button>
+                <button type="button" class="carousel-arrow next" aria-label="Siguiente">›</button>
+                <div class="carousel-dots"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección de Consultas -->
+    <section class="consultas-section">
+        <div class="consultas-container">
+            <div class="consultas-info">
+                <h2>¿Tenés alguna consulta?</h2>
+                <p>Completá el formulario y te responderemos a la brevedad. También podés contactarnos por WhatsApp.</p>
+                <div class="consultas-features">
+                    <div class="feature-item">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"/>
+                        </svg>
+                        <span>Respuesta en menos de 24hs</span>
+                    </div>
+                    <div class="feature-item">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                        </svg>
+                        <span>Datos 100% seguros</span>
+                    </div>
+                    <div class="feature-item">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="10"/>
+                            <polyline points="12 6 12 12 16 14"/>
+                        </svg>
+                        <span>Atención personalizada</span>
+                    </div>
+                </div>
+            </div>
+            <div class="consultas-form-wrapper">
+                <form class="consultas-form" id="consultaForm">
+                    <h3>Envianos tu consulta</h3>
+                    <div class="consulta-row">
+                        <div class="consulta-input">
+                            <input type="text" id="consultaNombre" placeholder=" " required>
+                            <label for="consultaNombre">Nombre completo</label>
+                        </div>
+                    </div>
+                    <div class="consulta-row">
+                        <div class="consulta-input">
+                            <input type="email" id="consultaEmail" placeholder=" " required>
+                            <label for="consultaEmail">Correo electrónico</label>
+                        </div>
+                    </div>
+                    <div class="consulta-row">
+                        <div class="consulta-input">
+                            <input type="tel" id="consultaTelefono" placeholder=" " required>
+                            <label for="consultaTelefono">WhatsApp (Ej: 54911...)</label>
+                        </div>
+                    </div>
+                    <div class="consulta-row">
+                        <div class="consulta-input consulta-select">
+                            <select id="consultaTema" required>
+                                <option value="" disabled selected>Seleccioná un tema</option>
+                                <option value="reserva">Consulta sobre reserva</option>
+                                <option value="pago">Formas de pago</option>
+                                <option value="cancelacion">Cancelación o cambios</option>
+                                <option value="promociones">Promociones</option>
+                                <option value="otro">Otro</option>
+                            </select>
+                            <label for="consultaTema">Tema de consulta</label>
+                        </div>
+                    </div>
+                    <div class="consulta-row">
+                        <div class="consulta-input">
+                            <textarea id="consultaMensaje" rows="4" placeholder=" " required></textarea>
+                            <label for="consultaMensaje">Tu mensaje</label>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn-consulta-enviar" onclick="enviarConsulta(event)">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <line x1="22" y1="2" x2="11" y2="13"/>
+                            <polygon points="22 2 15 22 11 13 2 9 22 2"/>
+                        </svg>
+                        Enviar Consulta
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="footer-content">
+            <div class="footer-section footer-brand">
+                <h3>ReservaTuDestino</h3>
+                <p>Tu escape perfecto te espera. Encontrá las mejores estadías en los destinos más hermosos.</p>
+            </div>
+            <div class="footer-section footer-contact">
+                <h4>Contacto</h4>
+                <p><a href="https://wa.me/5491151238287" target="_blank">WhatsApp: 5491151238287</a></p>
+                <p><a href="tel:08008008888">Tel: 0800-800-8888</a></p>
+                <p>Lunes a Sábados: 8 a 22 Hs</p>
+                <p>Domingos: 9 a 18 Hs</p>
+            </div>
+            <div class="footer-section footer-social">
+                <h4>Seguinos</h4>
+                <div class="social-icons">
+                    <a href="#" aria-label="Facebook" class="social-link">
+                        <svg viewBox="0 0 24 24" fill="currentColor" width="24" height="24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+                    </a>
+                    <a href="#" aria-label="Instagram" class="social-link">
+                        <svg viewBox="0 0 24 24" fill="currentColor" width="24" height="24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+                    </a>
+                    <a href="https://wa.me/5491151238287" aria-label="WhatsApp" class="social-link">
+                        <svg viewBox="0 0 24 24" fill="currentColor" width="24" height="24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+                    </a>
+                </div>
+            </div>
+            <div class="footer-section footer-links">
+                <h4>RESERVATUDESTINO</h4>
+                <ul>
+                    <li><a href="#" onclick="abrirInfoModal('quienes-somos'); return false;">¿Quiénes somos?</a></li>
+                    <li><a href="#" onclick="abrirInfoModal('formas-pago'); return false;">Formas de pago</a></li>
+                    <li><a href="#" onclick="abrirInfoModal('faq'); return false;">Preguntas frecuentes</a></li>
+                    <li><a href="#" onclick="abrirInfoModal('ayuda'); return false;">Ayuda</a></li>
+                </ul>
+            </div>
+            <div class="footer-section footer-legal">
+                <h4>LEGALES</h4>
+                <ul>
+                    <li><a href="#" onclick="abrirInfoModal('ley-24240'); return false;">Ley 24.240</a></li>
+                    <li><a href="#" onclick="abrirInfoModal('condiciones'); return false;">Condiciones generales</a></li>
+                    <li><a href="#" onclick="abrirInfoModal('seguridad'); return false;">Política de seguridad</a></li>
+                    <li><a href="#" onclick="abrirInfoModal('privacidad'); return false;">Política de privacidad</a></li>
+                    <li><a href="#" onclick="abrirInfoModal('terminos'); return false;">Términos y condiciones del uso del sitio</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 ReservaTuDestino. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <!-- Modal Información Footer -->
+    <div id="infoModal" class="info-modal" style="display: none;" onclick="cerrarInfoModalBackdrop(event)">
+        <div class="info-modal-content" onclick="event.stopPropagation()">
+            <button class="info-modal-close" onclick="cerrarInfoModal()" aria-label="Cerrar">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M18 6L6 18M6 6l12 12"/>
+                </svg>
+            </button>
+            <div class="info-modal-body" id="infoModalBody">
+                <!-- Contenido dinámico -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Chat Widget -->
+    <div id="chatWidget" class="chat-widget">
+        <div class="chat-container">
+            <!-- Header del chat -->
+            <div class="chat-header">
+                <div class="chat-header-content">
+                    <h3 class="chat-title">Asesor Virtual</h3>
+                    <p class="chat-subtitle">Encuentra tu hotel ideal</p>
+                </div>
+                <button class="chat-close-btn" onclick="closeChatWidget()" aria-label="Cerrar chat">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M18 6L6 18M6 6l12 12"/>
+                    </svg>
+                </button>
+            </div>
+            
+            <!-- Mensajes -->
+            <div class="chat-messages" id="chatMessages">
+                <div class="chat-message bot-message">
+                    <p>¡Hola! 👋 Soy tu asesor virtual. Cuéntame qué tipo de hotel buscas y te ayudaré a encontrar la opción perfecta.</p>
+                </div>
+            </div>
+            
+            <!-- Input -->
+            <div class="chat-input-area">
+                <input 
+                    type="text" 
+                    id="chatInput" 
+                    class="chat-input" 
+                    placeholder="Ej: Busco un hotel con piscina en Piriápolis"
+                    onkeypress="handleChatKeyPress(event)"
+                >
+                <button class="chat-send-btn" onclick="sendChatMessage()" aria-label="Enviar mensaje">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M16.6915026,12.4744748 L3.50612381,13.2599618 C3.19218622,13.2599618 3.03521743,13.4170592 3.03521743,13.5741566 L1.15159189,20.0151496 C0.8376543,20.8006365 0.99,21.89 1.77946707,22.52 C2.41,22.99 3.50612381,23.1 4.13399899,22.8429026 L21.714504,14.0454487 C22.6563168,13.5741566 23.1272231,12.6315722 22.9702544,11.6889879 L4.13399899,1.16346272 C3.34915502,0.9 2.40734225,1.00636533 1.77946707,1.4776575 C0.994623095,2.10604706 0.837654326,3.0486314 1.15159189,3.99021575 L3.03521743,10.4311088 C3.03521743,10.5882061 3.34915502,10.7453035 3.50612381,10.7453035 L16.6915026,11.5307905 C16.6915026,11.5307905 17.1624089,11.5307905 17.1624089,12.0020827 C17.1624089,12.4744748 16.6915026,12.4744748 16.6915026,12.4744748 Z"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+        
+        <!-- Botón flotante para abrir el chat -->
+        <button class="chat-toggle-btn" id="chatToggleBtn" onclick="openChatWidget()" aria-label="Abrir chat">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z"/>
+            </svg>
+        </button>
+    </div>
+
+    <!-- Botón flotante WhatsApp -->
+    <a href="https://wa.me/5491151238287" target="_blank" class="whatsapp-float" aria-label="Contactar por WhatsApp">
+        <svg viewBox="0 0 24 24" fill="currentColor" width="28" height="28">
+            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+        </svg>
+        <span class="whatsapp-tooltip">¿Necesitás ayuda?</span>
+    </a>
+
+    <!-- Flatpickr scripts al final para asegurar carga -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/flatpickr/4.6.13/flatpickr.min.js" integrity="sha512-K/oyQtMXpxI4+K0W7H25UopjM8pzq0yrVdFdG21Fh5dBe91I40pDd9A4lzNlHPHBIP2cwZuoxaUSX0GJSObvGA==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/flatpickr/4.6.13/l10n/es.min.js" integrity="sha512-GsOYCLBrH+LDvyaL/0LzKIOlhJbJqQ3dFq6LPaXyJyXQHBaav3HK4+By3fmwqEb/oGSJZ0BLWU3kGKig9m45mA==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script src="script.js?v=2.0"></script>
+</body>
+</html>

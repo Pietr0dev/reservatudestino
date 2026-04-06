@@ -1,0 +1,10 @@
+# robots.txt para ReservaTuDestino
+User-agent: *
+Allow: /
+
+# Sitemap (actualizar con tu dominio real)
+Sitemap: https://reservatudestino.com/sitemap.xml
+
+# Bloquear acceso a archivos sensibles
+Disallow: /.htaccess
+Disallow: /*.json$
